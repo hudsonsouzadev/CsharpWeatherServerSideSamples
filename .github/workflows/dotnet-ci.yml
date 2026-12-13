@@ -36,9 +36,14 @@ jobs:
       - name: Restore dependencies
         run: dotnet restore WebService/WebService.sln
 
-      - name: GitVersion
-        uses: gittools/actions/gitversion/execute@v3
+      - name: Set up GitVersion
+        uses: gittools/actions/gitversion/setup@v4.7.2
+        with:
+          versionSpec: 6.x
+
+      - name: Calculate version
         id: gitversion
+        uses: gittools/actions/gitversion/execute@v4.7.2
 
       - name: Display version
         run: |
