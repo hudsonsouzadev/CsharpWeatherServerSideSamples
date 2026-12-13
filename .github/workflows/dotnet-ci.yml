@@ -8,6 +8,8 @@ on:
     branches:
       - main
       - develop
+    tags:
+      - 'v*'
 
   pull_request:
     branches:
