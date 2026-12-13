@@ -25,6 +25,8 @@ jobs:
 
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
@@ -33,6 +35,15 @@ jobs:
 
       - name: Restore dependencies
         run: dotnet restore WebService/WebService.sln
+
+      - name: GitVersion
+        uses: gittools/actions/gitversion/execute@v3
+        id: gitversion
+
+      - name: Display version
+        run: |
+          echo "SemVer: ${{ steps.gitversion.outputs.semVer }}"
+          echo "FullSemVer: ${{ steps.gitversion.outputs.fullSemVer }}"
 
       - name: Build solution
         run: >
