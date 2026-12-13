@@ -1,0 +1,17 @@
+services:
+  webservice:
+    image: mcr.microsoft.com/dotnet/aspnet:11.0
+    container_name: WebService
+    command: dotnet /app/Api.dll
+    ports:
+      - "5000:5000"
+    working_dir: /app
+    environment:
+      DOTNET_RUNNING_IN_CONTAINER: "true"
+      ASPNETCORE_URLS: "http://+:5000"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 512M
+    restart: always
