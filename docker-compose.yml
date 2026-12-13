@@ -1,14 +1,17 @@
+# docker-compose.yml
+
 services:
   webservice:
-    image: mcr.microsoft.com/dotnet/aspnet:11.0
-    container_name: WebService
-    command: dotnet /app/Api.dll
+    build:
+      context: ./WebService
+      dockerfile: Dockerfile
+    image: webservice-api:local
+    container_name: CsharpWeatherServerSideSamples
     ports:
-      - "5000:5000"
-    working_dir: /app
+      - "5000:8080"
     environment:
       DOTNET_RUNNING_IN_CONTAINER: "true"
-      ASPNETCORE_URLS: "http://+:5000"
+      ASPNETCORE_HTTP_PORTS: "8080"
     deploy:
       resources:
         limits:
