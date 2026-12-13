@@ -22,6 +22,11 @@ namespace Api.Controllers
             0.0, 10.0, 20.0, 30.0, 40.0, 50.0
         };
 
+        private static readonly double[] Precipitations = new[]
+        {
+            0.0, 0.1, 0.2, 0.3, 0.4, 0.5
+        };
+
         private readonly ILogger<WeatherForecastController> _logger;
 
         public WeatherForecastController(ILogger<WeatherForecastController> logger)
@@ -38,7 +43,8 @@ namespace Api.Controllers
                 TemperatureC = Random.Shared.Next(-20, 55),
                 Summary = Summaries[Random.Shared.Next(Summaries.Length)],
                 Humidity = Humidities[Random.Shared.Next(Humidities.Length)],
-                WindSpeedKph = WindSpeeds[Random.Shared.Next(WindSpeeds.Length)]
+                WindSpeedKph = WindSpeeds[Random.Shared.Next(WindSpeeds.Length)],
+                Precipitation = Precipitations[Random.Shared.Next(Precipitations.Length)]
             })
             .ToArray();
         }
