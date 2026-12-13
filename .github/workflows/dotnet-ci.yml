@@ -30,17 +30,17 @@ jobs:
           dotnet-version: '11.0.x'
 
       - name: Restore dependencies
-        run: dotnet restore WebService.sln
+        run: dotnet restore WebService/WebService.sln
 
       - name: Build solution
         run: >
-          dotnet build WebService.sln
+          dotnet build WebService/WebService.sln
           --configuration Release
           --no-restore
 
       - name: Run tests
         run: >
-          dotnet test WebService.sln
+          dotnet test WebService/WebService.sln
           --configuration Release
           --no-build
           --logger "trx;LogFileName=test-results.trx"
