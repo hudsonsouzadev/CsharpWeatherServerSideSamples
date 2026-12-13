@@ -12,6 +12,16 @@ namespace Api.Controllers
             "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
         };
 
+        private static readonly int[] Humidities = new[]
+        {
+            0, 10, 20, 30, 40, 50, 60, 70, 80, 90
+        };
+
+        private static readonly double[] WindSpeeds = new[]
+        {
+            0.0, 10.0, 20.0, 30.0, 40.0, 50.0
+        };
+
         private readonly ILogger<WeatherForecastController> _logger;
 
         public WeatherForecastController(ILogger<WeatherForecastController> logger)
@@ -26,7 +36,9 @@ namespace Api.Controllers
             {
                 Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
                 TemperatureC = Random.Shared.Next(-20, 55),
-                Summary = Summaries[Random.Shared.Next(Summaries.Length)]
+                Summary = Summaries[Random.Shared.Next(Summaries.Length)],
+                Humidity = Humidities[Random.Shared.Next(Humidities.Length)],
+                WindSpeedKph = WindSpeeds[Random.Shared.Next(WindSpeeds.Length)]
             })
             .ToArray();
         }
